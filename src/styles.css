@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens for Hushtrack. Every colour, font, radius, shadow and motion
+  value lives here and is documented live at /styleguide. The look is a warm
+  paper-grey page, a floating white pill nav, near-black ink for type and
+  primary actions, and a cool grey for secondary pills. Big headlines use a
+  heavy optical-size serif; everything else is Inter.
+*/
+@theme {
+  --font-serif: 'Literata', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-page: #ebebe6;
+  --color-surface: #ffffff;
+  --color-sand: #f5f5f1;
+  --color-ink: #0d0d0d;
+  --color-ink-2: #2a2a28;
+  --color-muted: #55554f;
+  --color-pill: #dcdce0;
+  --color-pill-hover: #cdcdd3;
+  --color-line: #d5d5ce;
+  --color-line-soft: #e2e2dc;
+  --color-wave: #b5b5ad;
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #c9c9c3;
+  --color-success: #1d7048;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+  --color-accent: #ff6a3d;
+
+  --text-2xs: 0.6875rem;
+
+  --radius-xs: 5px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(20 20 15 / 0.05), 0 10px 28px -16px rgb(20 20 15 / 0.22);
+  --shadow-float: 0 2px 8px rgb(20 20 15 / 0.08), 0 28px 60px -24px rgb(20 20 15 / 0.38);
+  --shadow-bar: 0 -1px 0 rgb(20 20 15 / 0.06), 0 -14px 40px -20px rgb(20 20 15 / 0.25);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 650ms;
+
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-spin-slow: spin 0.9s linear infinite;
+  --animate-pop: pop 360ms var(--ease-spring) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes eq {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    corner-shape: squircle;
+  }
+  .round {
+    corner-shape: round;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible,
+  [data-force='focus'] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-ink :focus-visible,
+  .on-ink[data-force='focus'] {
+    outline-color: #fff;
+  }
+  ::selection {
+    background: #0d0d0d;
+    color: #fff;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-variation-settings: 'opsz' 72;
+    letter-spacing: -0.028em;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-line-soft) 0%, var(--color-sand) 50%, var(--color-line-soft) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
